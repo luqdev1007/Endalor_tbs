@@ -112,7 +112,7 @@
 - **Что сделать:** заменить пунктом настоящего меню; `RuntimeUi` оставить только для прототипов/отладки.
 - **Когда:** при появлении UI меню.
 
-### [ ] VContainer перезаписывает новые файлы `*LifetimeScope.cs`
+### [x] VContainer перезаписывает новые файлы `*LifetimeScope.cs`
 - **Дата:** 2026-12-07
 - **Где:** пакет VContainer, `Editor/ScriptTemplateModifier.cs` (`ScriptTemplateProcessor.OnWillCreateAsset`)
 - **Что временно:** при создании `.meta` для любого нового `*LifetimeScope.cs` VContainer заменяет файл своим шаблоном —
@@ -120,3 +120,4 @@
 - **Что сделать:** либо включить `DisableScriptModifier` в `App/Root/VContainerSettings.asset` (решает автор), либо
   создавать скоуп в два шага: пустой файл → дождаться `.meta` → записать код. После записи проверять содержимое файла.
 - **Когда:** при следующем новом скоупе.
+- **Сделано:** 2026-12-07 — по решению автора включён `DisableScriptModifier` в `VContainerSettings.asset` (коммит `chore: disable VContainer script template modifier`).

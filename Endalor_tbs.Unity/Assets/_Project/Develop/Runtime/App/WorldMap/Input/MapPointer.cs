@@ -15,6 +15,8 @@ namespace _Project.Develop.Runtime.App.WorldMap.Input
 
         private bool _leftTracking;
         private Vector2 _leftPressPosition;
+        private bool _middleTracking;
+        private Vector2 _middlePressPosition;
 
         public MapPointer(WorldMapViewConfig config)
         {
@@ -43,6 +45,12 @@ namespace _Project.Develop.Runtime.App.WorldMap.Input
 
         public bool IsMiddleHeld { get; private set; }
 
+        /// <summary>СКМ зажата и сдвинута дальше порога — вращение камеры.</summary>
+        public bool IsMiddleDragging { get; private set; }
+
+        /// <summary>СКМ отпущена без перетаскивания в этом кадре.</summary>
+        public bool MiddleClicked { get; private set; }
+
         public bool IsRightHeld { get; private set; }
 
         public bool RightPressed { get; private set; }
@@ -51,6 +59,7 @@ namespace _Project.Develop.Runtime.App.WorldMap.Input
         {
             Mouse mouse = Mouse.current;
             LeftClicked = false;
+            MiddleClicked = false;
             RightPressed = false;
             Scroll = 0f;
 
@@ -71,8 +80,30 @@ namespace _Project.Develop.Runtime.App.WorldMap.Input
             UpdateLeft(mouse.leftButton);
 
             IsMiddleHeld = mouse.middleButton.isPressed;
+            UpdateMiddle(mouse.middleButton);
             IsRightHeld = mouse.rightButton.isPressed && !(mouse.rightButton.wasPressedThisFrame && IsOverUi);
             RightPressed = mouse.rightButton.wasPressedThisFrame && !IsOverUi;
+        }
+
+        private void UpdateMiddle(ButtonControl button)
+        {
+            if (button.wasPressedThisFrame && !IsOverUi)
+            {
+                _middleTracking = true;
+                _middlePressPosition = Position;
+                IsMiddleDragging = false;
+            }
+
+            if (_middleTracking && button.isPressed && !IsMiddleDragging
+                && (Position - _middlePressPosition).sqrMagnitude > _dragThreshold * _dragThreshold)
+                IsMiddleDragging = true;
+
+            if (_middleTracking && button.wasReleasedThisFrame)
+            {
+                MiddleClicked = !IsMiddleDragging;
+                _middleTracking = false;
+                IsMiddleDragging = false;
+            }
         }
 
         private void UpdateLeft(ButtonControl button)

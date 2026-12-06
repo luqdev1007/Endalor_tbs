@@ -82,8 +82,12 @@ namespace _Project.Develop.Runtime.App.WorldMap
     [Serializable]
     public sealed class StrategyCameraSettings
     {
-        [Tooltip("Наклон камеры к горизонту, градусы")]
+        [Tooltip("Наклон камеры к горизонту при старте и после сброса, градусы")]
         public float Pitch = 50f;
+        [Tooltip("Наименьший наклон (ближе к горизонту), градусы")]
+        public float MinPitch = 30f;
+        [Tooltip("Наибольший наклон (ближе к виду сверху), градусы")]
+        public float MaxPitch = 75f;
         public float FieldOfView = 40f;
         public float StartDistance = 30f;
         public float MinDistance = 12f;
@@ -94,15 +98,23 @@ namespace _Project.Develop.Runtime.App.WorldMap
         public float SmoothTime = 0.12f;
         [Tooltip("Время сглаживания при следовании за героем, с")]
         public float FollowSmoothTime = 0.3f;
-        [Tooltip("Градусы поворота на пиксель при зажатой средней кнопке")]
+        [Tooltip("Время сглаживания поворота и наклона, с")]
+        public float RotationSmoothTime = 0.08f;
+        [Tooltip("Градусы поворота на пиксель при зажатой средней кнопке (по горизонтали)")]
         public float RotateDegreesPerPixel = 0.25f;
+        [Tooltip("Градусы наклона на пиксель при зажатой средней кнопке (по вертикали)")]
+        public float PitchDegreesPerPixel = 0.2f;
+        [Tooltip("Выкл: мышь вверх — к горизонту. Вкл: мышь вверх — к виду сверху")]
+        public bool InvertPitch;
         [Tooltip("Ширина зоны у края экрана для сдвига, пиксели")]
         public float EdgeZonePixels = 12f;
         [Tooltip("Скорость сдвига у края и с клавиатуры: доля дистанции в секунду")]
         public float PanSpeed = 1.1f;
         [Tooltip("Скорость поворота Q/E, градусы в секунду")]
         public float KeyboardRotateSpeed = 90f;
-        [Tooltip("Смещение мыши с зажатой ЛКМ, после которого это перетаскивание, а не клик")]
+        [Tooltip("Скорость наклона R/F, градусы в секунду")]
+        public float KeyboardPitchSpeed = 60f;
+        [Tooltip("Смещение мыши с зажатой ЛКМ/СКМ, после которого это перетаскивание, а не клик")]
         public float DragThresholdPixels = 8f;
         [Tooltip("Сдвиг у края экрана (в редакторе удобно выключать)")]
         public bool EdgePanEnabled = true;

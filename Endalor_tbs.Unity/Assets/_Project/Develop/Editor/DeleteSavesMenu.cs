@@ -7,7 +7,7 @@ namespace _Project.Develop.Editor
 {
     public static class DeleteSavesMenu
     {
-        private const string MENU_PATH = "Tools/ArcherDefense/Delete Saves";
+        private const string MENU_PATH = "Tools/Endalor_tbs/Delete Saves";
 
         [MenuItem(MENU_PATH)]
         private static void DeleteSaves()

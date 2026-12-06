@@ -59,8 +59,8 @@
 *.physicsMaterial2D     unity-yaml
 
 # Не показывать в статистике и диффах GitHub: сторонние плагины и lock-файл пакетов
-ArcherDefense.Unity/Assets/Plugins/**           linguist-generated
-ArcherDefense.Unity/Packages/packages-lock.json linguist-generated
+Endalor_tbs.Unity/Assets/Plugins/**           linguist-generated
+Endalor_tbs.Unity/Packages/packages-lock.json linguist-generated
 
 # Unity в LFS
 *.cubemap               lfs

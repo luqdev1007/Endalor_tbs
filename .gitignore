@@ -8,9 +8,9 @@ desktop.ini
 .vscode/
 
 # Локальные сборки: в репозитории только описание папки
-/ArcherDefense.Build/*
-!/ArcherDefense.Build/README.md
+/Endalor_tbs.Build/*
+!/Endalor_tbs.Build/README.md
 
 # Ключи подписи никогда не попадают в репозиторий
-/ArcherDefense.Keystore/*
-!/ArcherDefense.Keystore/README.md
+/Endalor_tbs.Keystore/*
+!/Endalor_tbs.Keystore/README.md

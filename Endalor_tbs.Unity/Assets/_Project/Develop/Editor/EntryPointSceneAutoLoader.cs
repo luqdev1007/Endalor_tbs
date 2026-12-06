@@ -6,8 +6,8 @@ namespace _Project.Develop.Editor
     [InitializeOnLoad]
     public static class EntryPointSceneAutoLoader
     {
-        private const string MENU_PATH = "Tools/ArcherDefense/Play from Bootstrap";
-        private const string ENABLED_KEY = "ArcherDefense.PlayFromBootstrap";
+        private const string MENU_PATH = "Tools/Endalor_tbs/Play from Bootstrap";
+        private const string ENABLED_KEY = "Endalor_tbs.PlayFromBootstrap";
 
         static EntryPointSceneAutoLoader()
         {

@@ -66,6 +66,6 @@
 - **Сервисы:** `Develop/Runtime/Infrastructure/` — сцены (`ScenesService`, `GameTransitionService`, буферная сцена `Empty`), Flow, конфиги (SO из Resources), жизненный цикл приложения.
 - **Сохранение:** `Infrastructure/DataManagement/` — `DataProvider<PlayerData>` → `SaveLoadService` → `JsonSaveSerializer` (Newtonsoft, версии и миграции) → `LocalDataRepository` (`persistentDataPath/Saves`, .bak).
 - **Мета:** `Develop/Runtime/Meta/` — кошелёк, прогресс уровня.
-- **Сборки сейчас:** `_Project.Infrastructure`, `_Project.Runtime` (роль View), `_Project.Utils` (пустая), `_Project.Editor`. Тестов нет.
-- **План P0:** `Endalor.Core` в `Develop/Core/` (`noEngineReferences`, без VContainer), `Endalor.Core.Tests` в `Develop/Tests/Core/` (EditMode). Core регистрируется в VContainer установщиком в `_Project.Runtime`.
+- **Сборки сейчас:** `_Project.Infrastructure`, `_Project.Runtime` (роль View), `_Project.Utils` (пустая), `_Project.Editor`, `Endalor.Core` (`Develop/Core/`, `noEngineReferences`), `Endalor.Core.Tests` (`Develop/Tests/Core/`, EditMode).
+- **Core в DI:** Core без VContainer; регистрируется обычными типами в скоупе вида (сейчас `WorldMapLifetimeScope`). Прототип карты — `Endalor_tbs.Docs/world_map.md`.
 - Логики tower defense в базе нет. Долги — `Endalor_tbs.Docs/refactor_notes.md`, решения — `Endalor_tbs.Docs/adr/`.

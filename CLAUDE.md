@@ -59,4 +59,12 @@
 6. В конце — короткий отчёт: что изменено, какие коммиты, что не проверено.
 
 ## Структура проекта
-_Заполняется после анализа архитектуры (`Endalor_tbs.Docs/architecture.md`): где bootstrap, DI-скоупы, сервисы, сохранение, где будут сборки `Core`/`View`/`Tests`._
+Подробно: `Endalor_tbs.Docs/architecture.md`. Пути от `Endalor_tbs.Unity/Assets/_Project/`.
+- **Старт:** `Develop/Runtime/App/Root/VContainerSettings.asset` (Preloaded Assets) → `RootLifetimeScope.prefab` → сцена `Content/Scenes/Bootstrap.unity` → `AppBootstrap` (Flow: конфиги, данные игрока) → MainMenu.
+- **DI-скоупы:** `RootLifetimeScope` (глобальные сервисы), `BootstrapLifetimeScope`, `MainMenuLifetimeScope`, `GameplayLifetimeScope` — в `Develop/Runtime/App/*/`.
+- **Сервисы:** `Develop/Runtime/Infrastructure/` — сцены (`ScenesService`, `GameTransitionService`, буферная сцена `Empty`), Flow, конфиги (SO из Resources), жизненный цикл приложения.
+- **Сохранение:** `Infrastructure/DataManagement/` — `DataProvider<PlayerData>` → `SaveLoadService` → `JsonSaveSerializer` (Newtonsoft, версии и миграции) → `LocalDataRepository` (`persistentDataPath/Saves`, .bak).
+- **Мета:** `Develop/Runtime/Meta/` — кошелёк, прогресс уровня.
+- **Сборки сейчас:** `_Project.Infrastructure`, `_Project.Runtime` (роль View), `_Project.Utils` (пустая), `_Project.Editor`. Тестов нет.
+- **План P0:** `Endalor.Core` в `Develop/Core/` (`noEngineReferences`, без VContainer), `Endalor.Core.Tests` в `Develop/Tests/Core/` (EditMode). Core регистрируется в VContainer установщиком в `_Project.Runtime`.
+- Логики tower defense в базе нет. Долги — `Endalor_tbs.Docs/refactor_notes.md`, решения — `Endalor_tbs.Docs/adr/`.

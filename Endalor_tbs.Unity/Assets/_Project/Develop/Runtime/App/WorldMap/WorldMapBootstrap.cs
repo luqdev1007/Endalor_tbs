@@ -1,5 +1,6 @@
 using System.Threading;
 using _Project.Develop.Runtime.App.WorldMap.CameraControl;
+using _Project.Develop.Runtime.App.WorldMap.Fog;
 using _Project.Develop.Runtime.App.WorldMap.Hero;
 using _Project.Develop.Runtime.App.WorldMap.Route;
 using _Project.Develop.Runtime.App.WorldMap.Terrain;
@@ -16,6 +17,7 @@ namespace _Project.Develop.Runtime.App.WorldMap
     {
         private readonly MapSession _session;
         private readonly MapTerrainView _terrainView;
+        private readonly FogView _fogView;
         private readonly WorldMapHud _hud;
         private readonly StrategyCameraController _camera;
         private readonly MapGridLayout _layout;
@@ -27,6 +29,7 @@ namespace _Project.Develop.Runtime.App.WorldMap
         public WorldMapBootstrap(
             MapSession session,
             MapTerrainView terrainView,
+            FogView fogView,
             WorldMapHud hud,
             StrategyCameraController camera,
             MapGridLayout layout,
@@ -37,6 +40,7 @@ namespace _Project.Develop.Runtime.App.WorldMap
         {
             _session = session;
             _terrainView = terrainView;
+            _fogView = fogView;
             _hud = hud;
             _camera = camera;
             _layout = layout;
@@ -49,6 +53,7 @@ namespace _Project.Develop.Runtime.App.WorldMap
         public UniTask InitializeAsync(IFlowProgress progress, CancellationToken cancellationToken)
         {
             _terrainView.Build();
+            _fogView.Build();
             _hud.Build();
             _hero.Build(_session.State.HeroPosition);
             _driver.Initialize();

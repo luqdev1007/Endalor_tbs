@@ -1,5 +1,6 @@
 using _Project.Develop.Runtime.App.Common;
 using _Project.Develop.Runtime.App.WorldMap.CameraControl;
+using _Project.Develop.Runtime.App.WorldMap.Fog;
 using _Project.Develop.Runtime.App.WorldMap.Hero;
 using _Project.Develop.Runtime.App.WorldMap.Input;
 using _Project.Develop.Runtime.App.WorldMap.Route;
@@ -46,6 +47,7 @@ namespace _Project.Develop.Runtime.App.WorldMap
             builder.Register<MapGridLayout>(Lifetime.Singleton);
             builder.Register<MapSurface>(Lifetime.Singleton);
             builder.Register<MapTerrainView>(Lifetime.Singleton);
+            builder.Register<FogView>(Lifetime.Singleton);
             builder.Register<WorldMapHud>(Lifetime.Singleton);
             builder.Register<MapPointer>(Lifetime.Singleton);
             builder.Register<StrategyCameraController>(Lifetime.Singleton);

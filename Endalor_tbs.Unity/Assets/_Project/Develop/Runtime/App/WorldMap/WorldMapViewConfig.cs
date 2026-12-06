@@ -29,6 +29,11 @@ namespace _Project.Develop.Runtime.App.WorldMap
             new TerrainLook(TerrainType.Rock, new Color(0.36f, 0.36f, 0.38f), 1.4f),
         };
 
+        [Header("Туман")]
+        [SerializeField] private Color _fogColor = new Color(0.07f, 0.07f, 0.09f);
+        [Tooltip("Высота верха тумана. Под туманом местность не рисуется, поэтому туман низкий и не заслоняет открытое")]
+        [SerializeField] private float _fogHeight = 0.06f;
+
         [Header("Герой и маршрут")]
         [SerializeField] private Color _heroColor = new Color(0.85f, 0.22f, 0.16f);
         [Tooltip("Время анимации шага по прямой, с (по диагонали ×1.41)")]
@@ -42,6 +47,10 @@ namespace _Project.Develop.Runtime.App.WorldMap
         public string MapResourcePath => _mapResourcePath;
 
         public StrategyCameraSettings Camera => _camera;
+
+        public Color FogColor => _fogColor;
+
+        public float FogHeight => _fogHeight;
 
         public Color HeroColor => _heroColor;
 

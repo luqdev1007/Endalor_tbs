@@ -46,6 +46,33 @@ namespace Endalor.Core.Tests.Map
         }
 
         [Test]
+        public void ReplayingLogWithStopsAndResumes_GivesSameState()
+        {
+            var original = new MapSession(TestMaps.Parse(300, 3, 250, Rows), new RecordingEventBus());
+
+            Play(original, new MoveHeroCommand(new GridPos(3, 0)), 1);   // шаг, стоп, продолжить — до золота
+            original.Execute(new StopHeroCommand());
+            original.Execute(new ResumeHeroCommand());
+            StepWhileMoving(original, 10);
+            original.Execute(new EndDayCommand());
+            Play(original, new MoveHeroCommand(new GridPos(4, 2)), 1);   // шаг, стоп, конец дня, продолжить
+            original.Execute(new StopHeroCommand());
+            original.Execute(new EndDayCommand());
+            original.Execute(new ResumeHeroCommand());
+            StepWhileMoving(original, 10);
+
+            Assert.That(original.Commands.Count(c => c is ResumeHeroCommand), Is.EqualTo(2));
+            Assert.That(original.State.HeroPosition, Is.EqualTo(new GridPos(4, 2)));
+            Assert.That(original.State.Gold, Is.EqualTo(250));
+
+            var replayed = new MapSession(TestMaps.Parse(300, 3, 250, Rows), new RecordingEventBus());
+            foreach (ICommand command in original.Commands)
+                Assert.That(replayed.Execute(command).IsSuccess, Is.True, $"команда {command} при воспроизведении");
+
+            StateAssert.AreEqual(original, replayed);
+        }
+
+        [Test]
         public void RejectedCommands_AreNotLogged()
         {
             var session = new MapSession(TestMaps.Parse(Rows), new RecordingEventBus());
@@ -62,6 +89,11 @@ namespace Endalor.Core.Tests.Map
         {
             Assert.That(session.Execute(move).IsSuccess, Is.True, $"{move}");
 
+            StepWhileMoving(session, maxSteps);
+        }
+
+        private static void StepWhileMoving(MapSession session, int maxSteps)
+        {
             for (int i = 0; i < maxSteps && session.State.IsMoving; i++)
                 session.Execute(new HeroStepCommand());
         }

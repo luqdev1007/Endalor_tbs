@@ -139,6 +139,66 @@ namespace Endalor.Core.Tests.Map
         }
 
         [Test]
+        public void ResumeHero_AfterStop_ContinuesSameRoute()
+        {
+            MapSession session = CreateLine();
+            session.Execute(new MoveHeroCommand(new GridPos(4, 0)));
+            session.Execute(new HeroStepCommand());
+            session.Execute(new StopHeroCommand());
+            GridPos[] storedRoute = session.State.Route.ToArray();
+            _bus.Clear();
+
+            CommandResult result = session.Execute(new ResumeHeroCommand());
+
+            Assert.That(result.IsSuccess, Is.True);
+            Assert.That(session.State.IsMoving, Is.True);
+            Assert.That(session.State.Route, Is.EqualTo(storedRoute), "маршрут не пересчитывается");
+            Assert.That(session.State.MovePoints, Is.EqualTo(150), "очки не тратятся");
+            Assert.That(_bus.OfType<HeroRouteChanged>().Single().Route, Is.EqualTo(storedRoute));
+
+            session.Execute(new HeroStepCommand());
+            Assert.That(session.State.HeroPosition, Is.EqualTo(new GridPos(2, 0)));
+        }
+
+        [Test]
+        public void ResumeHero_AfterEndDay_ContinuesStoredRoute()
+        {
+            MapSession session = CreateLine();
+            session.Execute(new MoveHeroCommand(new GridPos(4, 0)));
+            for (int i = 0; i < 3; i++)
+                session.Execute(new HeroStepCommand());
+            session.Execute(new EndDayCommand());
+
+            session.Execute(new ResumeHeroCommand());
+            session.Execute(new HeroStepCommand());
+            session.Execute(new HeroStepCommand());
+
+            Assert.That(session.State.HeroPosition, Is.EqualTo(new GridPos(4, 0)));
+            Assert.That(session.State.IsMoving, Is.False);
+        }
+
+        [Test]
+        public void ResumeHero_WithoutStoredRoute_IsRejected()
+        {
+            MapSession session = CreateLine();
+
+            CommandResult result = session.Execute(new ResumeHeroCommand());
+
+            Assert.That(result.IsSuccess, Is.False);
+            Assert.That(session.Commands, Is.Empty);
+        }
+
+        [Test]
+        public void ResumeHero_WhileMoving_IsRejected()
+        {
+            MapSession session = CreateLine();
+            session.Execute(new MoveHeroCommand(new GridPos(4, 0)));
+
+            Assert.That(session.Execute(new ResumeHeroCommand()).IsSuccess, Is.False);
+            Assert.That(session.Commands.Count, Is.EqualTo(1));
+        }
+
+        [Test]
         public void EndDay_IncrementsDayRestoresPointsAndKeepsRoute()
         {
             MapSession session = CreateLine();

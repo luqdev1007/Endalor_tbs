@@ -55,6 +55,9 @@ namespace Endalor.Core.Map
                 case StopHeroCommand _:
                     result = ExecuteStop();
                     break;
+                case ResumeHeroCommand _:
+                    result = ExecuteResume();
+                    break;
                 case EndDayCommand _:
                     result = ExecuteEndDay();
                     break;
@@ -152,6 +155,29 @@ namespace Endalor.Core.Map
 
             Stop(HeroStopReason.ByCommand);
             return CommandResult.Ok();
+        }
+
+        private CommandResult ExecuteResume()
+        {
+            if (State.IsMoving)
+                return CommandResult.Fail("Герой уже движется.");
+
+            if (State.Route.Count == 0)
+                return CommandResult.Fail("Нет сохранённого маршрута.");
+
+            State.IsMoving = true;
+            _eventBus.Publish(new HeroRouteChanged(ToArray(State.Route)));
+            return CommandResult.Ok();
+        }
+
+        private static GridPos[] ToArray(IReadOnlyList<GridPos> route)
+        {
+            var copy = new GridPos[route.Count];
+
+            for (int i = 0; i < copy.Length; i++)
+                copy[i] = route[i];
+
+            return copy;
         }
 
         private CommandResult ExecuteEndDay()

@@ -29,7 +29,12 @@ namespace _Project.Develop.Runtime.App.WorldMap
             new TerrainLook(TerrainType.Rock, new Color(0.36f, 0.36f, 0.38f), 1.4f),
         };
 
+        [Header("Камера и мышь")]
+        [SerializeField] private StrategyCameraSettings _camera = new StrategyCameraSettings();
+
         public string MapResourcePath => _mapResourcePath;
+
+        public StrategyCameraSettings Camera => _camera;
 
         public Material TileMaterial => _tileMaterial;
 
@@ -43,6 +48,35 @@ namespace _Project.Develop.Runtime.App.WorldMap
 
             throw new InvalidOperationException($"{name}: нет настроек вида для местности {terrain}.");
         }
+    }
+
+    [Serializable]
+    public sealed class StrategyCameraSettings
+    {
+        [Tooltip("Наклон камеры к горизонту, градусы")]
+        public float Pitch = 50f;
+        public float FieldOfView = 40f;
+        public float StartDistance = 30f;
+        public float MinDistance = 12f;
+        public float MaxDistance = 60f;
+        [Tooltip("Доля текущей дистанции на одно деление колеса")]
+        public float ZoomStep = 0.12f;
+        [Tooltip("Время сглаживания движения и зума, с")]
+        public float SmoothTime = 0.12f;
+        [Tooltip("Время сглаживания при следовании за героем, с")]
+        public float FollowSmoothTime = 0.3f;
+        [Tooltip("Градусы поворота на пиксель при зажатой средней кнопке")]
+        public float RotateDegreesPerPixel = 0.25f;
+        [Tooltip("Ширина зоны у края экрана для сдвига, пиксели")]
+        public float EdgeZonePixels = 12f;
+        [Tooltip("Скорость сдвига у края и с клавиатуры: доля дистанции в секунду")]
+        public float PanSpeed = 1.1f;
+        [Tooltip("Скорость поворота Q/E, градусы в секунду")]
+        public float KeyboardRotateSpeed = 90f;
+        [Tooltip("Смещение мыши с зажатой ЛКМ, после которого это перетаскивание, а не клик")]
+        public float DragThresholdPixels = 8f;
+        [Tooltip("Сдвиг у края экрана (в редакторе удобно выключать)")]
+        public bool EdgePanEnabled = true;
     }
 
     [Serializable]

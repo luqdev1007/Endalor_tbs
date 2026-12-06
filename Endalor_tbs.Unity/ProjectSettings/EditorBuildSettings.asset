@@ -20,4 +20,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Content/Scenes/Empty.unity
     guid: fcded8920aa186241b3d5846d9c1a07e
+  - enabled: 1
+    path: Assets/_Project/Content/Scenes/WorldMap.unity
+    guid: 9d7d49199066dc640924672220f1fb28
   m_configObjects: {}
+  m_UseUCBPForAssetBundles: 0

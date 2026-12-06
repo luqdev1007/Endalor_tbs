@@ -12,8 +12,8 @@ PlayerSettings:
   targetDevice: 2
   useOnDemandResources: 0
   accelerometerFrequency: 60
-  companyName: ArcherDefenseCompany
-  productName: ArcherDefense
+  companyName: 'G.O.D (Games of Dreams)'
+  productName: 'Legends of Endalor: The Beginning'
   defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
   m_SplashScreenBackgroundColor: {r: 0.13725491, g: 0.12156863, b: 0.1254902, a: 1}
@@ -171,9 +171,9 @@ PlayerSettings:
   androidMaxAspectRatio: 2.4
   androidMinAspectRatio: 1
   applicationIdentifier:
-    Android: com.UnityTechnologies.com.unity.template.urpblank
-    Standalone: com.Unity-Technologies.com.unity.template.urp-blank
-    iPhone: com.Unity-Technologies.com.unity.template.urp-blank
+    Android: com.gamesofdreams.endalortbs
+    Standalone: com.gamesofdreams.endalortbs
+    iPhone: com.gamesofdreams.endalortbs
   buildNumber:
     Standalone: 0
     VisionOS: 0
@@ -851,14 +851,14 @@ PlayerSettings:
   editorAssembliesCompatibilityLevel: 1
   m_RenderingPath: 1
   m_MobileRenderingPath: 1
-  metroPackageName: ArcherDefense.Unity
+  metroPackageName: Endalor_tbs.Unity
   metroPackageVersion: 
   metroCertificatePath: 
   metroCertificatePassword: 
   metroCertificateSubject: 
   metroCertificateIssuer: 
   metroCertificateNotAfter: 0000000000000000
-  metroApplicationDescription: ArcherDefense.Unity
+  metroApplicationDescription: 'Legends of Endalor: The Beginning'
   wsaImages: {}
   metroTileShortName: 
   metroTileShowName: 0
@@ -932,7 +932,7 @@ PlayerSettings:
   cloudProjectId: 3a591e7f-0d70-4203-8522-dac79b19effd
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: ArcherDefense.Unity
+  projectName: Endalor_tbs.Unity
   organizationId: wizard2332
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0

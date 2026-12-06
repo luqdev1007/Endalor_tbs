@@ -1,3 +1,4 @@
+using _Project.Develop.Runtime.App.Common;
 using _Project.Develop.Runtime.App.MainMenu.StartupSteps;
 using _Project.Develop.Runtime.Infrastructure.Flow;
 using _Project.Develop.Runtime.Infrastructure.SceneTransitions;
@@ -12,6 +13,7 @@ namespace _Project.Develop.Runtime.App.MainMenu
         {
             InstallStartupSteps(builder);
             InstallDebugInput(builder);
+            InstallPrototypeUi(builder);
         }
 
         private void InstallStartupSteps(IContainerBuilder builder)
@@ -26,6 +28,13 @@ namespace _Project.Develop.Runtime.App.MainMenu
         private void InstallDebugInput(IContainerBuilder builder)
         {
             builder.RegisterEntryPoint<MainMenuDebugInput>();
+        }
+
+        // Временно: кнопка входа в прототип карты (refactor_notes)
+        private void InstallPrototypeUi(IContainerBuilder builder)
+        {
+            builder.RegisterInstance(new SceneViewRoot(transform));
+            builder.RegisterEntryPoint<MainMenuMapPrototypeButton>();
         }
     }
 }

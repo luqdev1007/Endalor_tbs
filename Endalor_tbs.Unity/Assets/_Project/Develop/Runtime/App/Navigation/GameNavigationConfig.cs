@@ -7,9 +7,12 @@ namespace _Project.Develop.Runtime.App.Navigation
     {
         [SerializeField] private string _mainMenuSceneName;
         [SerializeField] private string _gameplaySceneName;
+        [SerializeField] private string _worldMapSceneName;
 
         public string MainMenuSceneKey => _mainMenuSceneName;
 
         public string GameplaySceneKey => _gameplaySceneName;
+
+        public string WorldMapSceneKey => _worldMapSceneName;
     }
 }

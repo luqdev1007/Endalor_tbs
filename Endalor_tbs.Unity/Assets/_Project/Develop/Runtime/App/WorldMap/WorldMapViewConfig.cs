@@ -41,6 +41,9 @@ namespace _Project.Develop.Runtime.App.WorldMap
         [SerializeField] private Color _routeTodayColor = new Color(0.35f, 0.85f, 0.40f);
         [SerializeField] private Color _routeLaterColor = new Color(0.95f, 0.62f, 0.18f);
 
+        [Header("Объекты")]
+        [SerializeField] private Color _goldColor = new Color(0.96f, 0.80f, 0.22f);
+
         [Header("Камера и мышь")]
         [SerializeField] private StrategyCameraSettings _camera = new StrategyCameraSettings();
 
@@ -59,6 +62,8 @@ namespace _Project.Develop.Runtime.App.WorldMap
         public Color RouteTodayColor => _routeTodayColor;
 
         public Color RouteLaterColor => _routeLaterColor;
+
+        public Color GoldColor => _goldColor;
 
         public Material TileMaterial => _tileMaterial;
 

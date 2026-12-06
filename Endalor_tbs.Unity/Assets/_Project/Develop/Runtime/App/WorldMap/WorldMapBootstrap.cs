@@ -2,8 +2,10 @@ using System.Threading;
 using _Project.Develop.Runtime.App.WorldMap.CameraControl;
 using _Project.Develop.Runtime.App.WorldMap.Fog;
 using _Project.Develop.Runtime.App.WorldMap.Hero;
+using _Project.Develop.Runtime.App.WorldMap.Objects;
 using _Project.Develop.Runtime.App.WorldMap.Route;
 using _Project.Develop.Runtime.App.WorldMap.Terrain;
+using _Project.Develop.Runtime.App.WorldMap.Ui;
 using _Project.Develop.Runtime.Infrastructure.Flow;
 using _Project.Develop.Runtime.Infrastructure.SceneTransitions;
 using Cysharp.Threading.Tasks;
@@ -18,6 +20,8 @@ namespace _Project.Develop.Runtime.App.WorldMap
         private readonly MapSession _session;
         private readonly MapTerrainView _terrainView;
         private readonly FogView _fogView;
+        private readonly MapObjectsView _objectsView;
+        private readonly TileTooltipView _tooltip;
         private readonly WorldMapHud _hud;
         private readonly StrategyCameraController _camera;
         private readonly MapGridLayout _layout;
@@ -30,6 +34,8 @@ namespace _Project.Develop.Runtime.App.WorldMap
             MapSession session,
             MapTerrainView terrainView,
             FogView fogView,
+            MapObjectsView objectsView,
+            TileTooltipView tooltip,
             WorldMapHud hud,
             StrategyCameraController camera,
             MapGridLayout layout,
@@ -41,6 +47,8 @@ namespace _Project.Develop.Runtime.App.WorldMap
             _session = session;
             _terrainView = terrainView;
             _fogView = fogView;
+            _objectsView = objectsView;
+            _tooltip = tooltip;
             _hud = hud;
             _camera = camera;
             _layout = layout;
@@ -54,11 +62,13 @@ namespace _Project.Develop.Runtime.App.WorldMap
         {
             _terrainView.Build();
             _fogView.Build();
+            _objectsView.Build();
             _hud.Build();
             _hero.Build(_session.State.HeroPosition);
             _driver.Initialize();
             _routePreview.Build(_hud.Canvas);
             _routePreview.ShowStoredRoute();
+            _tooltip.Build(_hud.Canvas);
             _camera.SnapTo(_layout.CellToWorld(_session.State.HeroPosition));
             progress.Report(1f);
             return UniTask.CompletedTask;

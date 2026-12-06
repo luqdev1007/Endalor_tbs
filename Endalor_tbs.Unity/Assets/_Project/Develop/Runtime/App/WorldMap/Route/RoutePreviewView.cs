@@ -54,6 +54,9 @@ namespace _Project.Develop.Runtime.App.WorldMap.Route
 
         public GridPos Target { get; private set; }
 
+        /// <summary>Показан сохранённый маршрут героя из Core (а не новый, ещё не подтверждённый путь).</summary>
+        public bool IsStoredRoute { get; private set; }
+
         public void Build(Canvas canvas)
         {
             _root = _viewRoot.CreateChild("Route");
@@ -77,7 +80,10 @@ namespace _Project.Develop.Runtime.App.WorldMap.Route
             _subscriptions.Add(_eventBus.Subscribe<DayEnded>(_ => ShowStoredRoute()));
         }
 
-        public void Show(RoutePlan plan)
+        /// <summary>Показать новый путь (предпросмотр, ещё не подтверждён).</summary>
+        public void Show(RoutePlan plan) => Show(plan, false);
+
+        private void Show(RoutePlan plan, bool isStored)
         {
             for (int i = 0; i < plan.Steps.Count; i++)
             {
@@ -92,6 +98,7 @@ namespace _Project.Develop.Runtime.App.WorldMap.Route
             HideMarkersFrom(plan.Steps.Count);
 
             HasRoute = true;
+            IsStoredRoute = isStored;
             Target = plan.Target;
             _labelAnchor = _surface.PointOn(plan.Target, 0.6f);
             _label.text = plan.DaysNeeded == 1
@@ -114,6 +121,7 @@ namespace _Project.Develop.Runtime.App.WorldMap.Route
         {
             HideMarkersFrom(0);
             HasRoute = false;
+            IsStoredRoute = false;
             _label.enabled = false;
         }
 
@@ -125,7 +133,7 @@ namespace _Project.Develop.Runtime.App.WorldMap.Route
             if (plan == null)
                 Clear();
             else
-                Show(plan);
+                Show(plan, true);
         }
 
         public void UpdateLabel()

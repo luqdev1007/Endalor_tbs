@@ -56,8 +56,8 @@ namespace _Project.Develop.Runtime.App.WorldMap
             RuntimeUi.Place((RectTransform)endDayButton.transform, new Vector2(1f, 0f), new Vector2(-24f, 24f), new Vector2(260f, 80f));
 
             Text hint = RuntimeUi.CreateText(root, "ControlsHint",
-                "ЛКМ — путь, повторно — идти, во время движения — стоп · ПКМ (удерживать) — клетка · " +
-                "колесо — зум · СКМ — поворот · перетаскивание ЛКМ / край экрана — сдвиг",
+                "ЛКМ — путь, повторно — идти · ЛКМ/пробел в движении — стоп, пробел — продолжить · ПКМ (удерживать) — клетка · " +
+                "колесо — зум · СКМ — поворот и наклон, щелчок СКМ — сброс · перетаскивание ЛКМ / край экрана — сдвиг",
                 18, TextAnchor.LowerLeft);
             hint.color = new Color(1f, 1f, 1f, 0.7f);
             RuntimeUi.Place(hint.rectTransform, Vector2.zero, new Vector2(24f, 24f), new Vector2(1300f, 30f));

@@ -5,12 +5,15 @@ using Endalor.Core.Map;
 using Endalor.Core.Map.Commands;
 using Endalor.Core.Map.Pathfinding;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace _Project.Develop.Runtime.App.WorldMap.Input
 {
     /// <summary>
-    /// ЛКМ по клетке: первый клик — показать путь, повторный по той же клетке — идти, по другой — новый путь.
-    /// Клик во время движения — остановка. Перетаскивание (камера) кликом не считается.
+    /// Ввод по карте. ЛКМ по клетке: первый клик — показать путь, повторный по той же клетке — идти, по другой — новый путь;
+    /// клик по герою — снова показать сохранённый маршрут. Во время движения ЛКМ или пробел — стоп (маршрут сохраняется).
+    /// Пробел, когда герой стоит, — идти по показанному: сохранённый маршрут продолжается без пересчёта (ResumeHeroCommand),
+    /// новый путь — MoveHeroCommand. Перетаскивание (камера) кликом не считается.
     /// </summary>
     public sealed class MapInputController
     {
@@ -34,9 +37,29 @@ namespace _Project.Develop.Runtime.App.WorldMap.Input
 
         public void Tick()
         {
-            if (!_pointer.LeftClicked)
-                return;
+            Keyboard keyboard = Keyboard.current;
 
+            if (keyboard != null && keyboard.spaceKey.wasPressedThisFrame)
+                OnSpace();
+
+            if (_pointer.LeftClicked)
+                OnLeftClick();
+        }
+
+        private void OnSpace()
+        {
+            if (_driver.IsBusy)
+            {
+                _driver.RequestStop();
+                return;
+            }
+
+            if (_preview.HasRoute)
+                GoAlongShownRoute();
+        }
+
+        private void OnLeftClick()
+        {
             if (_driver.IsBusy)
             {
                 _driver.RequestStop();
@@ -48,17 +71,13 @@ namespace _Project.Develop.Runtime.App.WorldMap.Input
 
             if (_preview.HasRoute && _preview.Target == cell)
             {
-                CommandResult result = _session.Execute(new MoveHeroCommand(cell));
-
-                if (!result.IsSuccess)
-                    Debug.LogWarning($"Движение отклонено: {result.Error}");
-
+                GoAlongShownRoute();
                 return;
             }
 
             if (cell == _session.State.HeroPosition)
             {
-                _preview.Clear();
+                _preview.ShowStoredRoute();
                 return;
             }
 
@@ -68,6 +87,18 @@ namespace _Project.Develop.Runtime.App.WorldMap.Input
                 _preview.ShowNoPath(cell);
             else
                 _preview.Show(plan);
+        }
+
+        private void GoAlongShownRoute()
+        {
+            ICommand command = _preview.IsStoredRoute
+                ? new ResumeHeroCommand()
+                : (ICommand)new MoveHeroCommand(_preview.Target);
+
+            CommandResult result = _session.Execute(command);
+
+            if (!result.IsSuccess)
+                Debug.LogWarning($"{command} отклонена: {result.Error}");
         }
     }
 }

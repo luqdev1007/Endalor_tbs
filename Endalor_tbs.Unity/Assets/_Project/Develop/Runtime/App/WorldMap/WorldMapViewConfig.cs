@@ -29,12 +29,27 @@ namespace _Project.Develop.Runtime.App.WorldMap
             new TerrainLook(TerrainType.Rock, new Color(0.36f, 0.36f, 0.38f), 1.4f),
         };
 
+        [Header("Герой и маршрут")]
+        [SerializeField] private Color _heroColor = new Color(0.85f, 0.22f, 0.16f);
+        [Tooltip("Время анимации шага по прямой, с (по диагонали ×1.41)")]
+        [SerializeField] private float _heroStepSeconds = 0.18f;
+        [SerializeField] private Color _routeTodayColor = new Color(0.35f, 0.85f, 0.40f);
+        [SerializeField] private Color _routeLaterColor = new Color(0.95f, 0.62f, 0.18f);
+
         [Header("Камера и мышь")]
         [SerializeField] private StrategyCameraSettings _camera = new StrategyCameraSettings();
 
         public string MapResourcePath => _mapResourcePath;
 
         public StrategyCameraSettings Camera => _camera;
+
+        public Color HeroColor => _heroColor;
+
+        public float HeroStepSeconds => _heroStepSeconds;
+
+        public Color RouteTodayColor => _routeTodayColor;
+
+        public Color RouteLaterColor => _routeLaterColor;
 
         public Material TileMaterial => _tileMaterial;
 

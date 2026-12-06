@@ -12,8 +12,6 @@ namespace _Project.Develop.Runtime.App.WorldMap.Terrain
     /// </summary>
     public sealed class MapTerrainView : IDisposable
     {
-        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
-
         private readonly MapDefinition _map;
         private readonly MapGridLayout _layout;
         private readonly WorldMapViewConfig _config;
@@ -93,12 +91,8 @@ namespace _Project.Develop.Runtime.App.WorldMap.Terrain
             go.transform.SetParent(_root, false);
             go.GetComponent<MeshFilter>().sharedMesh = mesh;
 
-            var meshRenderer = go.GetComponent<MeshRenderer>();
-            meshRenderer.sharedMaterial = _config.TileMaterial;
-
-            var block = new MaterialPropertyBlock();
-            block.SetColor(BaseColorId, _config.GetLook(terrain).Color);
-            meshRenderer.SetPropertyBlock(block);
+            ViewMaterials.Paint(go.GetComponent<MeshRenderer>(), _config.TileMaterial,
+                ViewMaterials.ColorBlock(_config.GetLook(terrain).Color));
         }
     }
 }

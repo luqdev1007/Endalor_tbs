@@ -1,5 +1,7 @@
 using System.Threading;
 using _Project.Develop.Runtime.App.WorldMap.CameraControl;
+using _Project.Develop.Runtime.App.WorldMap.Hero;
+using _Project.Develop.Runtime.App.WorldMap.Route;
 using _Project.Develop.Runtime.App.WorldMap.Terrain;
 using _Project.Develop.Runtime.Infrastructure.Flow;
 using _Project.Develop.Runtime.Infrastructure.SceneTransitions;
@@ -18,6 +20,9 @@ namespace _Project.Develop.Runtime.App.WorldMap
         private readonly StrategyCameraController _camera;
         private readonly MapGridLayout _layout;
         private readonly WorldMapLoop _loop;
+        private readonly HeroView _hero;
+        private readonly HeroMovementDriver _driver;
+        private readonly RoutePreviewView _routePreview;
 
         public WorldMapBootstrap(
             MapSession session,
@@ -25,7 +30,10 @@ namespace _Project.Develop.Runtime.App.WorldMap
             WorldMapHud hud,
             StrategyCameraController camera,
             MapGridLayout layout,
-            WorldMapLoop loop)
+            WorldMapLoop loop,
+            HeroView hero,
+            HeroMovementDriver driver,
+            RoutePreviewView routePreview)
         {
             _session = session;
             _terrainView = terrainView;
@@ -33,12 +41,19 @@ namespace _Project.Develop.Runtime.App.WorldMap
             _camera = camera;
             _layout = layout;
             _loop = loop;
+            _hero = hero;
+            _driver = driver;
+            _routePreview = routePreview;
         }
 
         public UniTask InitializeAsync(IFlowProgress progress, CancellationToken cancellationToken)
         {
             _terrainView.Build();
             _hud.Build();
+            _hero.Build(_session.State.HeroPosition);
+            _driver.Initialize();
+            _routePreview.Build(_hud.Canvas);
+            _routePreview.ShowStoredRoute();
             _camera.SnapTo(_layout.CellToWorld(_session.State.HeroPosition));
             progress.Report(1f);
             return UniTask.CompletedTask;

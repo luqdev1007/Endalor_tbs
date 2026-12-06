@@ -1,6 +1,8 @@
 using _Project.Develop.Runtime.App.Common;
 using _Project.Develop.Runtime.App.WorldMap.CameraControl;
+using _Project.Develop.Runtime.App.WorldMap.Hero;
 using _Project.Develop.Runtime.App.WorldMap.Input;
+using _Project.Develop.Runtime.App.WorldMap.Route;
 using _Project.Develop.Runtime.App.WorldMap.Terrain;
 using _Project.Develop.Runtime.Infrastructure.SceneTransitions;
 using Endalor.Core.Common;
@@ -42,10 +44,15 @@ namespace _Project.Develop.Runtime.App.WorldMap
         private static void InstallView(IContainerBuilder builder)
         {
             builder.Register<MapGridLayout>(Lifetime.Singleton);
+            builder.Register<MapSurface>(Lifetime.Singleton);
             builder.Register<MapTerrainView>(Lifetime.Singleton);
             builder.Register<WorldMapHud>(Lifetime.Singleton);
             builder.Register<MapPointer>(Lifetime.Singleton);
             builder.Register<StrategyCameraController>(Lifetime.Singleton);
+            builder.Register<HeroView>(Lifetime.Singleton);
+            builder.Register<HeroMovementDriver>(Lifetime.Singleton);
+            builder.Register<RoutePreviewView>(Lifetime.Singleton);
+            builder.Register<MapInputController>(Lifetime.Singleton);
             builder.RegisterEntryPoint<WorldMapLoop>().AsSelf();
         }
     }

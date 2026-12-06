@@ -1,0 +1,20 @@
+{
+    "name": "_Project.Runtime",
+    "rootNamespace": "_Project.Develop.Runtime",
+    "references": [
+        "_Project.Infrastructure",
+        "_Project.Utils",
+        "VContainer",
+        "Unity.InputSystem",
+        "UniTask"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

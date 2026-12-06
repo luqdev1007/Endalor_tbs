@@ -37,6 +37,7 @@ Assets/_Project/
       Gameplay/Features/  пусто
       Utils/         _Project.Utils — только asmdef, кода нет
   Resources/Configs/ GameNavigationConfig.asset
+  Resources/Data/Units/  (план P0) JSON юнитов — см. раздел 6
 ```
 
 ### 1.3. Точка входа и порядок инициализации
@@ -151,11 +152,11 @@ _Project.Runtime ─► _Project.Infrastructure
 | Конфиги через Resources | `Infrastructure/ConfigsService/` | оставить | игровые данные (юниты) пойдут в JSON Core, не сюда |
 | Сохранение (SaveLoad, сериализатор, миграции, репозиторий) | `Infrastructure/DataManagement/` | оставить | когда появится состояние Core — сохранять его через этот механизм; как именно — **?** (после P0) |
 | `ApplicationLifecycleNotifier` | `Infrastructure/ApplicationStatus/` | оставить | |
-| Кошелёк, прогресс уровней | `Meta/Features/` | адаптировать | мета курса; набор валют и «уровни» под Endalor — решает автор (**?**) |
+| Кошелёк, прогресс уровней | `Meta/Features/` | адаптировать | мета игрока (вне матча). Валюты: `Gold` — стандартная (награда за игру / донат), `Diamond` → **кубки** (стартовая PvP-мета-валюта: показ в профиле, возможно траты). Ресурсы внутри матча и прогресс героя в кампании — **отдельные** системы, не `WalletService`. Уровни прогресса и их связь — **?** (решает автор) |
 | Шаги-имитации `*BuildImitationStep` | `App/*/StartupSteps/` | убрать позже | заменятся настоящими шагами |
 | Отладочный ввод `*DebugInput` | `App/MainMenu/`, `App/Gameplay/` | убрать позже | клавиатура, а не ЛКМ/ПКМ; только отладка |
 | `LevelMapStub` | `Content/Scenes/` | убрать позже | заглушка курса |
-| `_Project.Utils` | `Develop/Runtime/Utils/` | оставить | пустая; **?** — нужна ли |
+| `_Project.Utils` | `Develop/Runtime/Utils/` | оставить | пустая, на будущее |
 
 ---
 
@@ -199,7 +200,7 @@ _Project.Runtime ─► _Project.Infrastructure
 - в Core — обычные классы с конструкторами и интерфейсами (`ICommand`, `ICommandJournal`, `IRandom`, `IEventBus`, загрузчик юнитов);
 - во View — установщик (например `App/Root/CoreInstaller.cs` или метод `InstallCore` в `RootLifetimeScope`), который
   регистрирует типы Core через `builder.Register<...>()` / `RegisterInstance`. Core про VContainer не знает;
-- реализации, которым нужен Unity (`IEventBus`-адаптер для View, чтение файла JSON из `StreamingAssets`/`Resources`), — во View,
+- реализации, которым нужен Unity (`IEventBus`-адаптер для View, чтение JSON юнитов из `Resources/Data/Units/` как `TextAsset`), — во View,
   Core получает уже строку/поток.
 
 **JSON в Core — ?** Newtonsoft уже в проекте и работает в сохранениях, его не трогаем. Чем Core будет разбирать
@@ -214,9 +215,18 @@ JSON юнитов (Newtonsoft через ссылку на DLL, свой про�
 |---|---|---|
 | Журнал из 10 команд → файл → воспроизведение | `ICommand` (сериализуемые данные), исполнитель команд, журнал (запись/чтение), минимальное состояние для проверки, тест «записать → прочитать → проиграть → состояние совпадает» | `Endalor.Core`, `Endalor.Core.Tests` |
 | Детерминированный RNG с seed | свой `IRandom` (int-генератор, напр. xorshift/PCG — **?** выбрать), передаётся явно; тест: одинаковый seed → одинаковая последовательность | `Endalor.Core`, тесты |
-| 3 тестовых юнита из JSON | модель юнита (id, тир, HP, атака, размер 1/2/4, инициатива), загрузчик, `TestUnit_A/B/C`; тест загрузки | `Endalor.Core`; файл JSON — **?** (тестовый ресурс рядом с тестами и/или `StreamingAssets`) |
+| 3 тестовых юнита из JSON | модель юнита (id, тир, HP, атака, размер 1/2/4, инициатива), загрузчик, `TestUnit_A/B/C`; тест загрузки | `Endalor.Core`; JSON — `Resources/Data/Units/` (там же, где будут реальные юниты, первыми — люди) |
 | Core не ссылается на UnityEngine | `noEngineReferences: true` + пустые `references` | asmdef `Endalor.Core` |
 | Автор за 5 минут запускает тесты | раздел «Как запустить тесты» (Window → General → Test Runner → EditMode) + команда для cmd через `-runTests` | `Endalor_tbs.Docs/` или `Endalor_tbs.Tools/` |
+
+**Где лежат данные юнитов:** `Assets/_Project/Resources/Data/Units/`.
+- Почему `Resources`, а не `StreamingAssets`: так же устроены конфиги (`Resources/Configs`), `TextAsset` читается одинаково
+  в редакторе и в сборке, включая Android (из `StreamingAssets` на Android файл читается только через `UnityWebRequest`).
+- View загружает `TextAsset` и отдаёт `Core` строку. Core про `Resources` не знает.
+- EditMode-тесты читают тот же файл по пути из проекта — отдельной копии данных для тестов нет.
+- Разбиение на файлы — **?**: предложение — по фракциям (`units_test.json` для `TestUnit_A/B/C` на P0, затем файл людей).
+  Тестовые юниты попадут в сборку; убрать их или перенести — запись в `refactor_notes.md`.
+
 
 ---
 

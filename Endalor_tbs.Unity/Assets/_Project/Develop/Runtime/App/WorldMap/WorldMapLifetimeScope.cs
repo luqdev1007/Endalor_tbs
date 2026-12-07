@@ -3,6 +3,7 @@ using _Project.Develop.Runtime.App.WorldMap.CameraControl;
 using _Project.Develop.Runtime.App.WorldMap.Fog;
 using _Project.Develop.Runtime.App.WorldMap.Hero;
 using _Project.Develop.Runtime.App.WorldMap.Input;
+using _Project.Develop.Runtime.App.WorldMap.Landscape;
 using _Project.Develop.Runtime.App.WorldMap.Objects;
 using _Project.Develop.Runtime.App.WorldMap.Route;
 using _Project.Develop.Runtime.App.WorldMap.Terrain;
@@ -47,7 +48,11 @@ namespace _Project.Develop.Runtime.App.WorldMap
         private static void InstallView(IContainerBuilder builder)
         {
             builder.Register<MapGridLayout>(Lifetime.Singleton);
+            builder.Register<MapHeightField>(Lifetime.Singleton);
             builder.Register<MapSurface>(Lifetime.Singleton);
+            builder.Register<LandscapeTerrainView>(Lifetime.Singleton);
+            builder.Register<LandscapeDecorView>(Lifetime.Singleton);
+            builder.Register<DrapedFogView>(Lifetime.Singleton);
             builder.Register<MapTerrainView>(Lifetime.Singleton);
             builder.Register<FogView>(Lifetime.Singleton);
             builder.Register<MapObjectsView>(Lifetime.Singleton);

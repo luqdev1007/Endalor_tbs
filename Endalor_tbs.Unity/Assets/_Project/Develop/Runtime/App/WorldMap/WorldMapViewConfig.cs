@@ -15,7 +15,12 @@ namespace _Project.Develop.Runtime.App.WorldMap
         [Tooltip("Путь к TextAsset карты внутри Resources, без расширения")]
         [SerializeField] private string _mapResourcePath = "Data/Maps/test_map_72";
 
-        [Header("Местность")]
+        [Header("Стиль")]
+        [Tooltip("Boxes — серые боксы прототипа; Landscape — Terrain из сетки + декор")]
+        [SerializeField] private WorldMapVisualStyle _style = WorldMapVisualStyle.Landscape;
+        [SerializeField] private LandscapeSettings _landscape = new LandscapeSettings();
+
+        [Header("Местность (боксы)")]
         [Tooltip("Материал URP/Lit; цвет каждого типа задаётся через MaterialPropertyBlock")]
         [SerializeField] private Material _tileMaterial;
         [SerializeField] private float _tileBottom = -0.4f;
@@ -48,6 +53,10 @@ namespace _Project.Develop.Runtime.App.WorldMap
         [SerializeField] private StrategyCameraSettings _camera = new StrategyCameraSettings();
 
         public string MapResourcePath => _mapResourcePath;
+
+        public WorldMapVisualStyle Style => _style;
+
+        public LandscapeSettings Landscape => _landscape;
 
         public StrategyCameraSettings Camera => _camera;
 
@@ -118,6 +127,86 @@ namespace _Project.Develop.Runtime.App.WorldMap
         public float DragThresholdPixels = 8f;
         [Tooltip("Сдвиг у края экрана (в редакторе удобно выключать)")]
         public bool EdgePanEnabled = true;
+    }
+
+    public enum WorldMapVisualStyle
+    {
+        Boxes,
+        Landscape,
+    }
+
+    /// <summary>
+    /// Вид «ландшафт»: Unity Terrain генерируется из сетки карты (сетка — единственный источник правды),
+    /// поверх — вода, мосты и процедурный декор. Числа — только вид.
+    /// </summary>
+    [Serializable]
+    public sealed class LandscapeSettings
+    {
+        [Tooltip("Материал Universal Render Pipeline/Terrain/Lit")]
+        public Material TerrainMaterial;
+        [Tooltip("Материал воды (URP/Lit)")]
+        public Material WaterMaterial;
+        [Tooltip("Материал декора URP/Lit; цвета — через MaterialPropertyBlock")]
+        public Material DecorMaterial;
+        public float WaterLevel = -0.2f;
+        [Tooltip("Размытие высот между клетками, в клетках (σ)")]
+        public float HeightSmoothing = 0.55f;
+        [Tooltip("Размытие границ текстур между клетками, в клетках (σ)")]
+        public float TextureSmoothing = 0.38f;
+        [Tooltip("Дополнительный рельеф скал (шум), высота")]
+        public float RockRelief = 1.6f;
+        [Tooltip("Лёгкие неровности всей земли, высота")]
+        public float GroundNoise = 0.05f;
+        public float MinHeight = -1.2f;
+        public float MaxHeight = 4f;
+        [Tooltip("Насколько туман выше рельефа")]
+        public float FogLift = 0.12f;
+        public int TreesPerForestCell = 3;
+        public Color TrunkColor = new Color(0.36f, 0.25f, 0.16f);
+        public Color FoliageColor = new Color(0.18f, 0.36f, 0.20f);
+        public Color RockColor = new Color(0.47f, 0.46f, 0.44f);
+        public Color BridgeColor = new Color(0.45f, 0.32f, 0.20f);
+
+        public LandscapeLayer[] Layers =
+        {
+            new LandscapeLayer(TerrainType.Grass, 0f, 6f, new Color(0.62f, 0.68f, 0.52f)),
+            new LandscapeLayer(TerrainType.Road, -0.02f, 4f, new Color(0.85f, 0.80f, 0.68f)),
+            new LandscapeLayer(TerrainType.Rough, 0.04f, 2.5f, new Color(0.80f, 0.78f, 0.66f)),
+            new LandscapeLayer(TerrainType.Forest, 0.1f, 5f, new Color(0.55f, 0.55f, 0.45f)),
+            new LandscapeLayer(TerrainType.Water, -0.9f, 5f, new Color(0.75f, 0.70f, 0.60f)),
+            new LandscapeLayer(TerrainType.Rock, 1.6f, 6f, new Color(0.85f, 0.85f, 0.85f)),
+        };
+
+        public LandscapeLayer GetLayer(TerrainType terrain)
+        {
+            foreach (LandscapeLayer layer in Layers)
+                if (layer.Terrain == terrain)
+                    return layer;
+
+            throw new InvalidOperationException($"Нет слоя ландшафта для местности {terrain}.");
+        }
+    }
+
+    [Serializable]
+    public struct LandscapeLayer
+    {
+        public TerrainType Terrain;
+        public Texture2D Texture;
+        [Tooltip("Размер плитки текстуры в клетках")]
+        public float TileSize;
+        [Tooltip("Базовая высота клетки этого типа")]
+        public float Height;
+        [Tooltip("Множитель цвета текстуры (приглушить/подкрасить)")]
+        public Color Tint;
+
+        public LandscapeLayer(TerrainType terrain, float height, float tileSize, Color tint)
+        {
+            Terrain = terrain;
+            Texture = null;
+            Tint = tint;
+            TileSize = tileSize;
+            Height = height;
+        }
     }
 
     [Serializable]

@@ -1,0 +1,8 @@
+{
+  "format": 1,
+  "units": [
+    { "id": "TestUnit_A", "tier": 1, "hp": 10, "attack": 3, "size": 1, "initiative": 12 },
+    { "id": "TestUnit_B", "tier": 2, "hp": 35, "attack": 8, "size": 2, "initiative": 9 },
+    { "id": "TestUnit_C", "tier": 3, "hp": 90, "attack": 18, "size": 4, "initiative": 6 }
+  ]
+}

@@ -13,6 +13,55 @@ MonoBehaviour:
   m_Name: WorldMapViewConfig
   m_EditorClassIdentifier: _Project.Runtime::_Project.Develop.Runtime.App.WorldMap.WorldMapViewConfig
   _mapResourcePath: Data/Maps/test_map_72
+  _style: 1
+  _landscape:
+    TerrainMaterial: {fileID: 2100000, guid: a8ce1d490b1efba40ad8ab8916988995, type: 2}
+    WaterMaterial: {fileID: 2100000, guid: 0a129151cf1989d488b48d7b06cd4e68, type: 2}
+    DecorMaterial: {fileID: 2100000, guid: d16e0360f199f924bbf47f80dd252da7, type: 2}
+    WaterLevel: -0.2
+    HeightSmoothing: 0.55
+    TextureSmoothing: 0.38
+    RockRelief: 1.6
+    GroundNoise: 0.05
+    MinHeight: -1.2
+    MaxHeight: 4
+    FogLift: 0.12
+    TreesPerForestCell: 3
+    TrunkColor: {r: 0.36, g: 0.25, b: 0.16, a: 1}
+    FoliageColor: {r: 0.18, g: 0.36, b: 0.2, a: 1}
+    RockColor: {r: 0.47, g: 0.46, b: 0.44, a: 1}
+    BridgeColor: {r: 0.45, g: 0.32, b: 0.2, a: 1}
+    Layers:
+    - Terrain: 0
+      Texture: {fileID: 2800000, guid: 71b9e8176ba11af45984a73e4140b605, type: 3}
+      TileSize: 6
+      Height: 0
+      Tint: {r: 0.62, g: 0.68, b: 0.52, a: 1}
+    - Terrain: 1
+      Texture: {fileID: 2800000, guid: 248078abf79dd2b46964908df4e5e663, type: 3}
+      TileSize: 4
+      Height: -0.02
+      Tint: {r: 0.85, g: 0.8, b: 0.68, a: 1}
+    - Terrain: 2
+      Texture: {fileID: 2800000, guid: 1bb96a5281447364b9912bb3725e0576, type: 3}
+      TileSize: 2.5
+      Height: 0.04
+      Tint: {r: 0.8, g: 0.78, b: 0.66, a: 1}
+    - Terrain: 3
+      Texture: {fileID: 2800000, guid: 1a24c21a6e0dd8740a9c7facf93fddd8, type: 3}
+      TileSize: 5
+      Height: 0.1
+      Tint: {r: 0.55, g: 0.55, b: 0.45, a: 1}
+    - Terrain: 4
+      Texture: {fileID: 2800000, guid: 17528adb98b08934b9fb8eae1d00f570, type: 3}
+      TileSize: 5
+      Height: -0.9
+      Tint: {r: 0.75, g: 0.7, b: 0.6, a: 1}
+    - Terrain: 5
+      Texture: {fileID: 2800000, guid: c0110eb0337f6e44888337cd5d62b220, type: 3}
+      TileSize: 6
+      Height: 1.6
+      Tint: {r: 0.85, g: 0.85, b: 0.85, a: 1}
   _tileMaterial: {fileID: 2100000, guid: 2c5206614126f9a41b975d18c0d40dd1, type: 2}
   _tileBottom: -0.4
   _terrain:
@@ -34,3 +83,31 @@ MonoBehaviour:
   - Terrain: 5
     Color: {r: 0.36, g: 0.36, b: 0.38, a: 1}
     Height: 1.4
+  _fogColor: {r: 0.07, g: 0.07, b: 0.09, a: 1}
+  _fogHeight: 0.06
+  _heroColor: {r: 0.85, g: 0.22, b: 0.16, a: 1}
+  _heroStepSeconds: 0.18
+  _routeTodayColor: {r: 0.35, g: 0.85, b: 0.4, a: 1}
+  _routeLaterColor: {r: 0.95, g: 0.62, b: 0.18, a: 1}
+  _goldColor: {r: 0.96, g: 0.8, b: 0.22, a: 1}
+  _camera:
+    Pitch: 50
+    MinPitch: 30
+    MaxPitch: 75
+    FieldOfView: 40
+    StartDistance: 30
+    MinDistance: 12
+    MaxDistance: 60
+    ZoomStep: 0.12
+    SmoothTime: 0.12
+    FollowSmoothTime: 0.3
+    RotationSmoothTime: 0.08
+    RotateDegreesPerPixel: 0.25
+    PitchDegreesPerPixel: 0.2
+    InvertPitch: 0
+    EdgeZonePixels: 12
+    PanSpeed: 1.1
+    KeyboardRotateSpeed: 90
+    KeyboardPitchSpeed: 60
+    DragThresholdPixels: 8
+    EdgePanEnabled: 1

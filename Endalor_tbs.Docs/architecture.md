@@ -131,7 +131,7 @@ Assets/_Project/
 | `_Project.Infrastructure` | `Develop/Runtime/Infrastructure/` | VContainer, UniTask (+ Newtonsoft — неявно, через пакет) | false | все |
 | `_Project.Utils` | `Develop/Runtime/Utils/` | — | false | все (кода нет) |
 | `_Project.Runtime` | `Develop/Runtime/` (App, Meta, Gameplay) | `_Project.Infrastructure`, `_Project.Utils`, `Endalor.Core`, VContainer, Unity.InputSystem, UniTask | false | все |
-| `Endalor.Core` | `Develop/Core/` | — (только BCL) | **true** | все (`autoReferenced: false`) |
+| `Endalor.Core` | `Develop/Core/` | `Newtonsoft.Json.dll` (явно, ADR 0005) | **true** | все (`autoReferenced: false`) |
 | `Endalor.Core.Tests` | `Develop/Tests/Core/` | `Endalor.Core`, NUnit, TestRunner | false | Editor, `UNITY_INCLUDE_TESTS` |
 | `_Project.Editor` | `Develop/Editor/` | `_Project.Infrastructure` | false | Editor |
 
@@ -214,9 +214,8 @@ Core регистрируется в VContainer из скоупа сцены (`W
 - реализации, которым нужен Unity (`IEventBus`-адаптер для View, чтение JSON юнитов из `Resources/Data/Units/` как `TextAsset`), — во View,
   Core получает уже строку/поток.
 
-**JSON в Core — ?** Newtonsoft уже в проекте и работает в сохранениях, его не трогаем. Чем Core будет разбирать
-JSON юнитов (Newtonsoft через ссылку на DLL, свой простой парсер или разбор во View и передача DTO в Core) — решить при
-реализации P0 и записать в ADR.
+**JSON в Core — Newtonsoft через явную ссылку на DLL** (`adr/0005-json-in-core-newtonsoft.md`), строгий разбор
+через `StrictJson`. Как запускать тесты и что они проверяют — `tests.md`.
 
 ---
 

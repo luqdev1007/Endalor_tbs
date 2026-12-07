@@ -18,7 +18,7 @@ namespace _Project.Develop.Runtime.App.WorldMap.Ui
 
         private readonly MapPointer _pointer;
         private readonly Camera _camera;
-        private readonly MapGridLayout _layout;
+        private readonly MapSurface _surface;
         private readonly MapSession _session;
         private readonly StringBuilder _text = new StringBuilder();
 
@@ -27,11 +27,11 @@ namespace _Project.Develop.Runtime.App.WorldMap.Ui
         private GridPos _shownCell;
         private bool _hasCell;
 
-        public TileTooltipView(MapPointer pointer, Camera camera, MapGridLayout layout, MapSession session)
+        public TileTooltipView(MapPointer pointer, Camera camera, MapSurface surface, MapSession session)
         {
             _pointer = pointer;
             _camera = camera;
-            _layout = layout;
+            _surface = surface;
             _session = session;
         }
 
@@ -52,7 +52,7 @@ namespace _Project.Develop.Runtime.App.WorldMap.Ui
         public void Tick()
         {
             bool show = _pointer.IsAvailable && _pointer.IsRightHeld && !_pointer.IsOverUi
-                        && _layout.TryRaycastCell(_camera.ScreenPointToRay(_pointer.Position), out GridPos cell)
+                        && _surface.TryPickCell(_camera.ScreenPointToRay(_pointer.Position), out GridPos cell)
                         && SetCell(cell);
 
             _panel.gameObject.SetActive(show);

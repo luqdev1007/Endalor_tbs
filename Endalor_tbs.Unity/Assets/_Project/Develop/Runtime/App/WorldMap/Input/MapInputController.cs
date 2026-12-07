@@ -19,17 +19,17 @@ namespace _Project.Develop.Runtime.App.WorldMap.Input
     {
         private readonly MapPointer _pointer;
         private readonly Camera _camera;
-        private readonly MapGridLayout _layout;
+        private readonly MapSurface _surface;
         private readonly MapSession _session;
         private readonly HeroMovementDriver _driver;
         private readonly RoutePreviewView _preview;
 
-        public MapInputController(MapPointer pointer, Camera camera, MapGridLayout layout, MapSession session,
+        public MapInputController(MapPointer pointer, Camera camera, MapSurface surface, MapSession session,
             HeroMovementDriver driver, RoutePreviewView preview)
         {
             _pointer = pointer;
             _camera = camera;
-            _layout = layout;
+            _surface = surface;
             _session = session;
             _driver = driver;
             _preview = preview;
@@ -66,7 +66,7 @@ namespace _Project.Develop.Runtime.App.WorldMap.Input
                 return;
             }
 
-            if (!_layout.TryRaycastCell(_camera.ScreenPointToRay(_pointer.Position), out GridPos cell))
+            if (!_surface.TryPickCell(_camera.ScreenPointToRay(_pointer.Position), out GridPos cell))
                 return;
 
             if (_preview.HasRoute && _preview.Target == cell)

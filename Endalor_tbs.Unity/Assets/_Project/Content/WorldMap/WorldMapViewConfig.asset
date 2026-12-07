@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 541ec926124e6e641897726f7846b804, type: 3}
+  m_Name: WorldMapViewConfig
+  m_EditorClassIdentifier: _Project.Runtime::_Project.Develop.Runtime.App.WorldMap.WorldMapViewConfig
+  _mapResourcePath: Data/Maps/test_map_72
+  _tileMaterial: {fileID: 2100000, guid: 2c5206614126f9a41b975d18c0d40dd1, type: 2}
+  _tileBottom: -0.4
+  _terrain:
+  - Terrain: 0
+    Color: {r: 0.56, g: 0.58, b: 0.55, a: 1}
+    Height: 0
+  - Terrain: 1
+    Color: {r: 0.8, g: 0.78, b: 0.72, a: 1}
+    Height: 0.03
+  - Terrain: 2
+    Color: {r: 0.42, g: 0.45, b: 0.38, a: 1}
+    Height: -0.03
+  - Terrain: 3
+    Color: {r: 0.26, g: 0.32, b: 0.26, a: 1}
+    Height: 0.9
+  - Terrain: 4
+    Color: {r: 0.28, g: 0.38, b: 0.58, a: 1}
+    Height: -0.2
+  - Terrain: 5
+    Color: {r: 0.36, g: 0.36, b: 0.38, a: 1}
+    Height: 1.4

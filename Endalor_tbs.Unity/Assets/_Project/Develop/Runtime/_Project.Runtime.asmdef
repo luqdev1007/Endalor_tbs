@@ -4,6 +4,7 @@
     "references": [
         "_Project.Infrastructure",
         "_Project.Utils",
+        "Endalor.Core",
         "VContainer",
         "Unity.InputSystem",
         "UniTask"

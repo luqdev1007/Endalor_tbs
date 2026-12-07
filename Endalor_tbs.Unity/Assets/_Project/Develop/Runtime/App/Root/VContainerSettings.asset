@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: VContainer::VContainer.Unity.VContainerSettings
   RootLifetimeScope: {fileID: 3503463515332815360, guid: 5fc3d851f90d19746a7daddaa4f3d7df, type: 3}
   EnableDiagnostics: 0
-  DisableScriptModifier: 0
+  DisableScriptModifier: 1
   RemoveClonePostfix: 0

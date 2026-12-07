@@ -25,19 +25,23 @@
 ```
 Assets/_Project/
   Content/
-    Scenes/          Bootstrap, MainMenu, Gameplay, LevelMapStub, Empty
+    Scenes/          Bootstrap, MainMenu, Gameplay, LevelMapStub, Empty, WorldMap
+    WorldMap/        материал и конфиг вида стратегической карты
     Gameplay/        Characters/, Environment/ — пусто
     UI/, _Common/    пусто
   Develop/
+    Core/            Endalor.Core — игровая логика без UnityEngine (сейчас: карта)
+    Tests/Core/      Endalor.Core.Tests — EditMode-тесты Core
     Editor/          _Project.Editor — меню Tools/Endalor_tbs
     Runtime/
-      App/           Bootstrap, MainMenu, Gameplay, Navigation, Root — сборка приложения, скоупы
+      App/           Bootstrap, MainMenu, Gameplay, Navigation, Root, WorldMap, Common — сборка приложения, скоупы, вид карты
       Infrastructure/  _Project.Infrastructure — сцены, Flow, конфиги, сохранение
       Meta/          кошелёк, прогресс, PlayerData
       Gameplay/Features/  пусто
       Utils/         _Project.Utils — только asmdef, кода нет
   Resources/Configs/ GameNavigationConfig.asset
   Resources/Data/Units/  (план P0) JSON юнитов — см. раздел 6
+  Resources/Data/Maps/   текстовые карты (формат — world_map.md)
 ```
 
 ### 1.3. Точка входа и порядок инициализации
@@ -69,6 +73,7 @@ Assets/_Project/
 | `RootLifetimeScope` | `Develop/Runtime/App/Root/RootLifetimeScope.cs`, префаб рядом | `ISceneLoader`→`BuiltInSceneLoader`, `ScenesService` (buffer = `"Empty"`), `FlowRunner`, `FlowProgressLog`, `GameTransitionService`, `GameNavigation`, `ConfigsProviderService`, `IConfigLoader`→`ResourcesConfigLoader` (словарь тип→путь), `ISaveKeyProvider`, `ISaveMigrator`, `ISaveSerializer`→`JsonSaveSerializer`, `IDataRepository`→`LocalDataRepository`, `SaveLoadService`, `DataProvider<PlayerData>`, entry point `SaveAllDataOnAppLifecycle`, `WalletService`, `PlayerProgressService`, `ApplicationLifecycleNotifier` (MonoBehaviour на новом GameObject, DontDestroyOnLoad) |
 | `BootstrapLifetimeScope` | `App/Bootstrap/BootstrapLifetimeScope.cs`, сцена Bootstrap | entry point `AppBootstrap`, `AppStartupSteps`, `FlowStepsFactory`, шаги (Transient) |
 | `MainMenuLifetimeScope` | `App/MainMenu/MainMenuLifetimeScope.cs`, сцена MainMenu | `ISceneBootstrap`→`MainMenuBootstrap`, `MainMenuStartupSteps`, `FlowStepsFactory`, шаг, entry point `MainMenuDebugInput` |
+| `WorldMapLifetimeScope` | `App/WorldMap/WorldMapLifetimeScope.cs`, сцена WorldMap | `ISceneBootstrap`→`WorldMapBootstrap`, `MapSession` (Core) + `IEventBus`→`UnityEventBus`, вид карты, entry point `WorldMapLoop` (см. `world_map.md`) |
 | `GameplayLifetimeScope` | `App/Gameplay/GameplayLifetimeScope.cs`, сцена Gameplay | `ISceneBootstrap`→`GameplayBootstrap`, `GameplayStartupSteps`, `FlowStepsFactory`, шаг, entry point `GameplayDebugInput`; `GameplayInputSceneArgs` приходит через `Enqueue` |
 
 Внедрение везде через конструктор. `[Inject]` в коде нет.
@@ -93,6 +98,7 @@ Assets/_Project/
 | `Gameplay` | 2 | заглушка уровня. Клавиши: Space — в меню, V — уровень пройден, M/N — загрузить/выгрузить `LevelMapStub` |
 | `LevelMapStub` | 3 | временная аддитивная сцена (без скоупа) |
 | `Empty` | 4 | буферная сцена переходов |
+| `WorldMap` | 5 | прототип стратегической карты; вход — временная кнопка в MainMenu (`world_map.md`) |
 
 ### 1.7. Сохранение / загрузка (`Infrastructure/DataManagement/`)
 Цепочка: `DataProvider<PlayerData>` → `SaveLoadService` → `ISaveSerializer` + `ISaveKeyProvider` → `IDataRepository`.
@@ -124,16 +130,21 @@ Assets/_Project/
 |---|---|---|---|---|
 | `_Project.Infrastructure` | `Develop/Runtime/Infrastructure/` | VContainer, UniTask (+ Newtonsoft — неявно, через пакет) | false | все |
 | `_Project.Utils` | `Develop/Runtime/Utils/` | — | false | все (кода нет) |
-| `_Project.Runtime` | `Develop/Runtime/` (App, Meta, Gameplay) | `_Project.Infrastructure`, `_Project.Utils`, VContainer, Unity.InputSystem, UniTask | false | все |
+| `_Project.Runtime` | `Develop/Runtime/` (App, Meta, Gameplay) | `_Project.Infrastructure`, `_Project.Utils`, `Endalor.Core`, VContainer, Unity.InputSystem, UniTask | false | все |
+| `Endalor.Core` | `Develop/Core/` | — (только BCL) | **true** | все (`autoReferenced: false`) |
+| `Endalor.Core.Tests` | `Develop/Tests/Core/` | `Endalor.Core`, NUnit, TestRunner | false | Editor, `UNITY_INCLUDE_TESTS` |
 | `_Project.Editor` | `Develop/Editor/` | `_Project.Infrastructure` | false | Editor |
 
 ```
 _Project.Editor ──► _Project.Infrastructure ──► VContainer, UniTask
 _Project.Runtime ─► _Project.Infrastructure
                  ─► _Project.Utils
+                 ─► Endalor.Core ◄── Endalor.Core.Tests
                  ─► VContainer, UniTask, Unity.InputSystem
 ```
-Тестовых сборок нет. Сборки без UnityEngine нет.
+`Endalor.Core` не ссылается на UnityEngine (`noEngineReferences: true`; проверяет тест `CoreAssemblyTests`).
+Core регистрируется в VContainer из скоупа сцены (`WorldMapLifetimeScope`) обычными типами — Core про VContainer не знает.
+Тесты: Window → General → Test Runner → EditMode (подробнее — `world_map.md`, раздел «Тесты»).
 
 ---
 

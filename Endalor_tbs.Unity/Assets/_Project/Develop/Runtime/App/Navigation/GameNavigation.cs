@@ -42,6 +42,8 @@ namespace _Project.Develop.Runtime.App.Navigation
         public void OpenGameplay(int levelNumber) =>
             SwitchTo(Config.GameplaySceneKey, new GameplayInputSceneArgs(levelNumber));
 
+        public void OpenWorldMap() => SwitchTo(Config.WorldMapSceneKey, null);
+
         private void SwitchTo(string sceneKey, IInputSceneArgs sceneArgs)
         {
             // Переход выгружает сцену вызывающего — токен вызывающего оборвал бы переход
